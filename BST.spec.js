@@ -169,9 +169,15 @@ describe("The other OrderForEach methods are working", () => {
   });
 
   test("The inOrderForEach method throws an error if the argument is not a function", () => {
-    expect(() => tree.inOrderForEach("")).toThrow(new TypeError("The parameter is not a function"));
-    expect(() => tree.inOrderForEach(1)).toThrow(new TypeError("The parameter is not a function"));
-    expect(() => tree.inOrderForEach(null)).toThrow(new TypeError("The parameter is not a function"));
+    expect(() => tree.inOrderForEach("")).toThrow(
+      new TypeError("The parameter is not a function"),
+    );
+    expect(() => tree.inOrderForEach(1)).toThrow(
+      new TypeError("The parameter is not a function"),
+    );
+    expect(() => tree.inOrderForEach(null)).toThrow(
+      new TypeError("The parameter is not a function"),
+    );
   });
 
   test("The preOrderForEach method is working", () => {
@@ -184,9 +190,15 @@ describe("The other OrderForEach methods are working", () => {
   });
 
   test("The preOrderForEach method throws an error if the argument is not a function", () => {
-    expect(() => tree.preOrderForEach("")).toThrow(new TypeError("The parameter is not a function"));
-    expect(() => tree.preOrderForEach(1)).toThrow(new TypeError("The parameter is not a function"));
-    expect(() => tree.preOrderForEach(null)).toThrow(new TypeError("The parameter is not a function"));
+    expect(() => tree.preOrderForEach("")).toThrow(
+      new TypeError("The parameter is not a function"),
+    );
+    expect(() => tree.preOrderForEach(1)).toThrow(
+      new TypeError("The parameter is not a function"),
+    );
+    expect(() => tree.preOrderForEach(null)).toThrow(
+      new TypeError("The parameter is not a function"),
+    );
   });
 
   test("The postOrderForEach method is working", () => {
@@ -199,9 +211,15 @@ describe("The other OrderForEach methods are working", () => {
   });
 
   test("The postOrderForEach method throws an error if the argument is not a function", () => {
-    expect(() => tree.postOrderForEach("")).toThrow(new TypeError("The parameter is not a function"));
-    expect(() => tree.postOrderForEach(1)).toThrow(new TypeError("The parameter is not a function"));
-    expect(() => tree.postOrderForEach(null)).toThrow(new TypeError("The parameter is not a function"));
+    expect(() => tree.postOrderForEach("")).toThrow(
+      new TypeError("The parameter is not a function"),
+    );
+    expect(() => tree.postOrderForEach(1)).toThrow(
+      new TypeError("The parameter is not a function"),
+    );
+    expect(() => tree.postOrderForEach(null)).toThrow(
+      new TypeError("The parameter is not a function"),
+    );
   });
 });
 
@@ -231,5 +249,64 @@ describe("The height method is working", () => {
     expect(tree.height(2)).toBe(2);
     expect(tree.height(3)).toBe(1);
     expect(tree.height(4)).toBe(0);
+  });
+});
+
+describe("The depth method is working", () => {
+  let tree;
+
+  beforeEach(() => {
+    tree = binaryTree();
+  });
+
+  test("If the value is not found, the method returns undefined", () => {
+    tree = binaryTree([1, 2, 3, 4, 5]);
+
+    expect(tree.depth("")).toBe(undefined);
+    expect(tree.depth(0)).toBe(undefined);
+    expect(tree.depth("a")).toBe(undefined);
+    expect(tree.depth("1")).toBe(undefined);
+  });
+
+  test("If the value is found, the right deapth is returned", () => {
+    tree = binaryTree([1, 2, 3, 4, 5]);
+
+    expect(tree.depth(1)).toBe(1);
+    expect(tree.depth(2)).toBe(2);
+    expect(tree.depth(3)).toBe(0);
+    expect(tree.depth(4)).toBe(1);
+    expect(tree.depth(5)).toBe(2);
+  });
+});
+
+describe("The isBalanced method is working", () => {
+  let tree;
+
+  beforeEach(() => {
+    tree = binaryTree();
+  });
+
+  test("If the tree is balanced, returns true", () => {
+    expect(tree.isBalanced()).toBe(true);
+
+    tree = binaryTree([1, 2, 3]);
+    expect(tree.isBalanced()).toBe(true);
+
+    tree = binaryTree([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(tree.isBalanced()).toBe(true);
+  });
+});
+
+describe("The rebalance method is working", () => {
+  let tree;
+
+  beforeEach(() => {
+    tree = binaryTree();
+  });
+
+  test("If the tree is rebalanced, returns true", () => {
+    tree = binaryTree([1, 2, 3, 4, 5]);
+    tree.rebalance();
+    expect(tree.isBalanced()).toBe(true);
   });
 });

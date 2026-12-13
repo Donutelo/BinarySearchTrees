@@ -20,7 +20,7 @@ function binaryTree(array = []) {
       if (this.root === null) return null;
     },
 
-    returnNode(value) {
+    returnNode(value = null, node = null) {
       if (!Number.isFinite(value)) return undefined;
 
       let currentNode = this.root;
@@ -169,12 +169,72 @@ function binaryTree(array = []) {
       } else if (node.right === null && node.left !== null) {
         return 1 + this.height(node.left.value);
       } else {
-        return 1 + Math.max(this.height(node.left.value), this.height(node.right.value));
+        return (
+          1 +
+          Math.max(this.height(node.left.value), this.height(node.right.value))
+        );
       }
     },
 
     depth(value) {
-      
+      if (!Number.isFinite(value)) return;
+
+      let deapth = 0;
+      let currentNode = this.root;
+
+      while (currentNode !== null) {
+        if (value === currentNode.value) {
+          return deapth;
+        } else if (value < currentNode.value) {
+          deapth++;
+          currentNode = currentNode.left;
+        } else if (value > currentNode.value) {
+          deapth++;
+          currentNode = currentNode.right;
+        }
+      }
+
+      return undefined;
+    },
+
+    isBalanced(node = this.root) {
+      if (node === null) return true;
+
+      let leftChild = null;
+      if (node.left !== null && node.left !== undefined) {
+        leftChild = node.left;
+      }
+
+      let rightChild = null;
+      if (node.right !== null && node.right !== undefined) {
+        rightChild = node.right;
+      }
+
+      let heightLeftTree;
+      if (leftChild !== null) {
+        heightLeftTree = this.height(leftChild.value);
+      } else {
+        heightLeftTree = -1;
+      }
+
+      let heightRightTree;
+      if (rightChild !== null) {
+        heightRightTree = this.height(rightChild.value);
+      } else {
+        heightRightTree = -1;
+      }
+
+      if (Math.abs(heightLeftTree - heightRightTree) > 1) {
+        return false;
+      } else {
+        return this.isBalanced(leftChild) && this.isBalanced(rightChild);
+      }
+    },
+
+    rebalance() {
+      const values = [];
+      this.inOrderForEach((node) => values.push(node.value));
+      this.root = buildTree(values);
     },
   };
 
@@ -230,7 +290,7 @@ function isSortedAndUnique(array) {
 function buildTree(array) {
   let cleanArray;
   if (!isSortedAndUnique(array)) {
-    cleanArray = [...new Set(array.sort((a, b) => a - b))];
+    cleanArray = [...new Set([...array].sort((a, b) => a - b))];
   } else {
     cleanArray = array;
   }
