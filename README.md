@@ -97,7 +97,7 @@ Points identified during development and deliberately left for later, since they
 
 - **`levelOrderForEach`:** the implementation is recursive and makes one call per node, so the recursion depth is proportional to the **number of nodes** (not the height of the tree). On very large trees this can overflow the call stack. An iterative version is left commented out in the code.
 - **Linked-list-based queue:** `size()` and `removeAt(size - 1)` traverse the list at every step, so the cost per node depends on the queue's size at that moment.
-- **`height` and `isBalanced`:** `height` takes a value and restarts the search from the root (`returnNode`) on every recursive call, and `isBalanced` calls `height` for every node. The total cost is above linear: roughly `n · log² n` on balanced trees, approaching `n³` on degenerate trees. Taking the **node** instead of the value would remove the repeated search.
+- **`height` and `isBalanced`:** `height` takes a value and restarts the search from the root (`returnNode`) on every recursive call, and `isBalanced` calls `height` for every node. The total cost is above linear: roughly `n · log² n` on balanced trees, approaching `n³` on degenerate trees.
 
 ### Validation
 
