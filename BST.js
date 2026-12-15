@@ -20,7 +20,7 @@ function binaryTree(array = []) {
       if (this.root === null) return null;
     },
 
-    returnNode(value = null, node = null) {
+    returnNode(value = null) {
       if (!Number.isFinite(value)) return undefined;
 
       let currentNode = this.root;
@@ -89,30 +89,7 @@ function binaryTree(array = []) {
 
     deleteItem(value) {
       if (!Number.isFinite(value)) return;
-      if (this.root === null) return;
-
-      let currentNode = this.root;
-
-      while (currentNode !== null) {
-        if (value === currentNode.value) {
-          this.root = null;
-          return;
-        } else if (value > currentNode.value) {
-          if (value === currentNode.right) {
-            currentNode.right = null;
-            return;
-          }
-
-          currentNode = currentNode.right;
-        } else if (value < currentNode.value) {
-          if (value === currentNode.left) {
-            currentNode.left = null;
-            return;
-          }
-
-          currentNode = currentNode.left;
-        }
-      }
+      this.root = removeNode(this.root, value);
     },
 
     levelOrderForEach(callback) {
@@ -287,6 +264,28 @@ function isSortedAndUnique(array) {
   return true;
 }
 
+function removeNode(node, value) {
+  if (node === null) return null;
+
+  if (value < node.value) {
+    node.left = removeNode(node.left, value);
+  } else if (value > node.value) {
+    node.right = removeNode(node.right, value);
+  } else {
+    if (node.left === null) return node.right;
+
+    if (node.right === null) return node.left;
+
+    let sucessor = node.right;
+    while (sucessor.left !== null) sucessor = sucessor.left;
+
+    node.value = sucessor.value;
+    node.right = removeNode(node.right, sucessor.value);
+  }
+
+  return node;
+}
+
 function buildTree(array) {
   let cleanArray;
   if (!isSortedAndUnique(array)) {
@@ -307,15 +306,5 @@ function buildTree(array) {
 
   return treeNode;
 }
-
-const prettyPrint = (node, prefix = "", isLeft = true) => {
-  if (node === null || node === undefined) {
-    return;
-  }
-
-  prettyPrint(node.right, `${prefix}${isLeft ? "│   " : "    "}`, false);
-  console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
-  prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
-};
 
 module.exports = binaryTree;

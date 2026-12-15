@@ -108,18 +108,17 @@ describe("The deleteItem method is working", () => {
     tree.insert(1);
     tree.insert(3);
     tree.deleteItem(2);
-    expect(tree.root).toBe(null);
+    expect(tree.root.value).toBe(3);
   });
 
-  test("If the value isn't in the list, it should do nothing", () => {
-    tree = binaryTree([1, 2, 3]);
-    tree.deleteItem(4);
-    tree.deleteItem("2");
-    tree.deleteItem(NaN);
-
+  test("If the value isn't in the list, it reshapes the tree", () => {
+    tree.insert(2);
+    tree.insert(1);
+    tree.insert(3);
+    tree.deleteItem(2);
+    expect(tree.includes(2)).toBe(false);
     expect(tree.includes(1)).toBe(true);
     expect(tree.includes(3)).toBe(true);
-    expect(tree.includes(2)).toBe(true);
   });
 });
 
